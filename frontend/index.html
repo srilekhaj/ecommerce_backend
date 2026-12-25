@@ -1,71 +1,13 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>E-commerce products</title>
-  <style>
-    body { max-width: 760px; margin: 3rem auto; padding: 0 1rem; font: 16px system-ui, sans-serif; color: #18212b; }
-    h1 { margin-bottom: .25rem; }
-    form { display: grid; gap: .75rem; margin: 1.5rem 0; }
-    input, button { padding: .7rem; font: inherit; }
-    button { cursor: pointer; }
-    li { padding: .5rem 0; }
-    #status { min-height: 1.5em; }
-  </style>
-</head>
-<body>
-  <h1>E-commerce products</h1>
-  <p>Product catalog connected to the backend API.</p>
-  <form id="product-form">
-    <input name="name" placeholder="Product name" required>
-    <input name="price" type="number" min="0" step="0.01" placeholder="Price" required>
-    <input name="description" placeholder="Description" required>
-    <button>Add product</button>
-  </form>
-  <p id="status" role="status"></p>
-  <ul id="products"></ul>
-  <script>
-    const api = `${location.protocol}//${location.hostname}:8000`;
-    const list = document.querySelector('#products');
-    const status = document.querySelector('#status');
-
-    async function loadProducts() {
-      try {
-        const response = await fetch(`${api}/products`);
-        if (!response.ok) throw new Error('Could not load products.');
-        const data = await response.json();
-        list.replaceChildren(...data.products.map(product => {
-          const item = document.createElement('li');
-          item.textContent = `${product.name} — $${product.price.toFixed(2)}: ${product.description}`;
-          return item;
-        }));
-      } catch (error) {
-        status.textContent = `${error.message} Check that the backend is running.`;
-      }
-    }
-
-    document.querySelector('#product-form').addEventListener('submit', async event => {
-      event.preventDefault();
-      const form = new FormData(event.currentTarget);
-      try {
-        const response = await fetch(`${api}/products`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            id: Date.now(), name: form.get('name'),
-            price: Number(form.get('price')), description: form.get('description')
-          })
-        });
-        if (!response.ok) throw new Error('Could not add product.');
-        event.currentTarget.reset();
-        status.textContent = 'Product added.';
-        await loadProducts();
-      } catch (error) {
-        status.textContent = `${error.message} Check that the backend is running.`;
-      }
-    });
-    loadProducts();
-  </script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>frontend</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
